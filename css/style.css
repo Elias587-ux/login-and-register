@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Arima&family=Bruno+Ace&family=Gravitas+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rufina:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    text-decoration: none;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url(../imgs/background.jpg) no-repeat;
+    background-size: cover;/*ajusta la img al todo pantalla*/
+    background-position: center;/*posisiona al centro*/
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+
+.logo {
+    font-size: 2em;
+    color: #fff;
+    user-select: none;/*no permite que se copie/subraye con el cursor del raton*/
+}
+
+.navegation a {
+    position: relative;/*puedes mover esa caja un poco (por ejemplo, 10 píxeles hacia abajo o a la derecha) sin que deje de ocupar su espacio original en la página*/
+    font-size: 1.1em;
+    color: #fff;
+    font-weight: 500;
+    margin-left: 40px;
+}
+
+.navegation a::after {
+    content: '';/*Crea una línea vacía que podemos decorar (como un dibujo invisible).*/
+    position: absolute;/*Coloca la línea exactamente donde queremos, sin estorbar el texto del enlace.pero lo hace con posittion relative en nav*/
+    left: 0;
+    bottom: -6px;
+    width: 100%;/*enga el mismo ancho que el texto del enlace*/
+    height: 3px;
+    background: #fff;
+    border-radius: 5px;
+    transform-origin: right ;
+    transform: scaleX(0);/*Oculta la línea por defecto, preparándola para que aparezca con una animación cuando el usuario pase el ratón por encima.*/
+    transition: transform .5s ;/*linea oculta. Hace que la línea aparezca gradualmente (en 0.5 segundos) en lugar de aparecer de golpe, creando un efecto animado.*/
+}
+
+.navegation a:hover::after {
+    transform-origin: left;
+    transform: scaleX(1);
+}
+
+.navegation .btnLogin-popup {
+    width: 130px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid #fff;
+    outline: none;/*eliminas ese contorno predeterminado para que el botón o los enlaces se vean más limpios o sigan el estilo personalizado definido*/
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: #fff;
+    font-weight: 500;
+    margin-left: 40px;
+    transition: .5s;
+}
+
+.navegation .btnLogin-popup:hover {
+    background: #fff;
+    color: #162938;
+}
+
+ .wrapper {
+    position: relative;
+    width: 400px;
+    height: 440px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, .5);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transform: scale(0);
+    transition: transform .5s ease , height .2s ease;
+ }
+
+.wrapper.active-popup {
+    transform: scale(1);
+}
+
+.wrapper.active {
+    height: 520px;
+
+}
+
+ .wrapper .form-box{
+    width: 100%;
+    padding: 40px;
+ }
+
+.wrapper .form-box.login {
+   transition: transform .18s ease;
+   transform: translateX(0);
+}
+
+.wrapper.active .form-box.login{
+    transition: none;
+    transform: translateX(-400px);
+}
+
+.wrapper .form-box.register{
+    position: absolute;
+    transition: none;
+    transform: translateX(400px);
+}
+
+.wrapper.active .form-box.register {
+   transition: transform .18s ease;
+   transform: translateX(0);
+}
+
+ .wrapper .icon-close{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: #162938;
+    font-size: 2em;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1;
+ }
+
+ .form-box h2{
+    font-size: 2em;
+    color: #162938;
+    text-align: center;
+ }
+
+ .input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid #162938;
+    margin: 30px 0;
+ }
+
+ .input-box label{
+    position: absolute;/* Posiciona la etiqueta respecto al contenedor .input-box (necesita position: relative; en .input-box) */
+    top: 50%;/* Coloca la etiqueta en el centro vertical del contenedor (a la mitad de su altura) */
+    left: 5px;/* Mueve la etiqueta 5 píxeles desde el borde izquierdo */
+    transform: translateY(-50%);/* Centra la etiqueta verticalmente ajustándola hacia arriba la mitad de su propia altura */
+    font-size: 1em;
+    color: #162938;
+    font-weight: 500;
+    pointer-events: none;/* Evita que la etiqueta sea clicable o interfiera con el campo de entrada */
+    transition: .5s;
+ }
+ /*se mueva hacia arriba (fuera del campo de texto)*/
+ .input-box input:focus~label,/* Selecciona la etiqueta <label> que sigue a un <input> en .input-box cuando el <input> está enfocado (:focus) o válido (:valid) */
+ .input-box input:valid~label{
+    top: -5px;/* Mueve la etiqueta 5 píxeles por encima del contenedor, sacándola del campo de texto */
+
+ }
+
+ .input-box input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    color: #162938;
+    font-weight: 600;
+    padding: 0 35px 0 5px;
+ }
+
+  .input-box .icon{
+    position: absolute;
+    right: 8px;
+    font-size: 1.2em;
+    color: #162938;
+    line-height: 57px;
+  }
+
+  .remember-forgot {
+    font-size: .9em;
+    color: #162938;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .remember-forgot label input{
+    accent-color: #162938;/* Cambia el color de los elementos interactivos (como el borde o fondo de un input) a un azul oscuro (#162938) cuando están seleccionados o enfocados */
+    margin-right: 3px;
+  }
+
+  .remember-forgot a {
+    color: #162938;
+  }
+
+  .remember-forgot a:hover {
+    text-decoration: underline;
+  }
+
+  .btn{
+    width: 100%;
+    height: 45px;
+    background: #162938;
+    border: none;/* Elimina cualquier borde alrededor del elemento (como el campo de email) */
+    outline: none;/* Quita el contorno que aparece cuando el elemento está enfocado (por ejemplo, al hacer clic en el input) */
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .login-register {
+    font-size: 0.9em;
+    color: #162938;
+    text-align: center;
+    font-weight: 500;
+    margin: 25px 0 10px;
+  }
+
+  .login-register p a {
+    color: #162938;
+    font-weight: 600;
+  }
+  .login-register p a:hover {
+    text-decoration: underline;
+  }
