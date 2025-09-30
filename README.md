@@ -4,3 +4,5 @@ Practica personal para logearse y registrarse
 HTML
 CSS
 JAVASCRIPT
+
+Se agregaran mas contenido a medida que pase el tienpo
